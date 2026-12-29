@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SMART FC — SMS Alumni Class of 2019/22: the 5,000 UGX per month plan to fund the December 2027 SMASOBA League.">
+    <title>SMART FC — SMASOBA 2019/22 | SMS Alumni Class of 2019/22</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"></script>
+    <style>
+        :root {
+            --white: #FFFFFF;
+            --paper: #F4F7FB;
+            --ice: #E4ECF7;
+            --black: #070A10;
+            --navy-950: #050B16;
+            --navy-900: #0A162B;
+            --navy-800: #102343;
+            --navy-700: #183662;
+            --navy-600: #224B85;
+            --steel: #9CBDE8;
+            --text: #101826;
+            --muted: #5A687E;
+            --border: #DCE5F0;
+            --shadow: 0 8px 30px rgba(10, 22, 43, 0.08);
+            --shadow-lg: 0 18px 50px rgba(10, 22, 43, 0.16);
+            --radius: 16px;
+            --display: 'Cinzel', Georgia, serif;
+            --body: 'Poppins', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--body);
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; }
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+        .display { font-family: var(--display); letter-spacing: 0.02em; }
+
+        /* ---------- Navbar ---------- */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            background: rgba(5, 11, 22, 0.92);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255,255,255,0.09);
+            transition: padding .25s ease, box-shadow .25s ease;
+        }
+        .nav-inner {
+            max-width: 1180px; margin: 0 auto; padding: 12px 24px;
+            display: flex; align-items: center; justify-content: space-between; gap: 20px;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; color: var(--white); }
+        .brand-crest { width: 38px; height: 44px; flex: none; }
+        .brand-text { line-height: 1.15; }
+        .brand-title { font-family: var(--display); font-size: 1.05rem; font-weight: 700; letter-spacing: .06em; }
+        .brand-sub { display: block; font-size: .62rem; letter-spacing: .14em; color: var(--steel); text-transform: uppercase; }
+        .nav-links { display: flex; align-items: center; gap: 28px; }
+        .nav-links a { color: #D7E2F0; font-size: .86rem; font-weight: 500; transition: color .2s; }
+        .nav-links a:hover { color: var(--white); }
+        .nav-cta {
+            background: var(--white); color: var(--navy-900) !important;
+            padding: 9px 18px; border-radius: 999px; font-weight: 600 !important;
+            font-size: .82rem !important; white-space: nowrap; transition: transform .2s, background .2s;
+        }
+        .nav-cta:hover { transform: translateY(-2px); background: var(--ice); }
+        .nav-toggle {
+            display: none; background: none; border: 1px solid rgba(255,255,255,.25);
+            color: var(--white); width: 42px; height: 42px; border-radius: 10px; font-size: 1.1rem;
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            position: relative; overflow: hidden;
+            padding: 155px 0 125px;
+            background:
+                radial-gradient(circle at 82% 22%, rgba(34,75,133,.45), transparent 48%),
+                radial-gradient(circle at 12% 88%, rgba(24,54,98,.55), transparent 45%),
+                linear-gradient(155deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--navy-800) 100%);
+            color: var(--white);
+        }
+        .hero::before {
+            content: ""; position: absolute; inset: 0; opacity: .14; pointer-events: none;
+            background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+            background-size: 58px 58px;
+            mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+        }
+        .hero-crest {
+            position: absolute; right: -70px; top: 90px; width: 480px; height: 560px;
+            opacity: .055; pointer-events: none;
+        }
+        .hero-inner {
+            position: relative; z-index: 2;
+            display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center;
+        }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: .72rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+            color: var(--steel); border: 1px solid rgba(156,189,232,.3);
+            padding: 7px 14px; border-radius: 999px; margin-bottom: 24px;
+        }
+        .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--steel); }
+        .hero h1 {
+            font-family: var(--display); font-weight: 700;
+            font-size: clamp(2.25rem, 5vw, 4.15rem); line-height: 1.14; letter-spacing: .01em;
+            margin-bottom: 22px;
+        }
+        .hero h1 .line-accent { color: var(--steel); display: block; }
+        .hero-lead {
+            color: #C7D6EA; font-size: 1.02rem; font-weight: 300; max-width: 570px; margin-bottom: 32px;
+        }
+        .hero-lead strong { color: var(--white); font-weight: 600; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: .92rem;
+            border: 1px solid transparent; transition: transform .2s, box-shadow .2s, background .2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-white { background: var(--white); color: var(--navy-900); box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+        .btn-white:hover { background: var(--ice); }
+        .btn-outline { color: var(--white); border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.04); }
+        .btn-outline:hover { background: rgba(255,255,255,.12); }
+        .btn-navy { background: var(--navy-900); color: var(--white); box-shadow: 0 10px 25px rgba(10,22,43,.18); }
+        .btn-navy:hover { background: var(--navy-700); }
+
+        .hero-card {
+            background: linear-gradient(165deg, rgba(255,255,255,.11), rgba(255,255,255,.035));
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 22px; padding: 32px;
+            box-shadow: 0 24px 60px rgba(0,0,0,.28);
+            backdrop-filter: blur(12px);
+        }
+        .hero-card-top {
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 18px; margin-bottom: 22px;
+        }
+        .hero-card-kicker { font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; color: var(--steel); font-weight: 600; }
+        .hero-card-title { font-family: var(--display); font-size: 1.15rem; margin-top: 4px; }
+        .hero-card-badge {
+            width: 42px; height: 48px; flex: none;
+        }
+        .hero-figure { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+        .hero-figure .amount { font-family: var(--display); font-size: 2.55rem; font-weight: 700; line-height: 1; }
+        .hero-figure .unit { font-size: .82rem; color: var(--steel); letter-spacing: .12em; text-transform: uppercase; }
+        .hero-figure-sub { color: #B7C8E0; font-size: .86rem; margin-bottom: 24px; }
+        .hero-divider { height: 1px; background: rgba(255,255,255,.15); margin: 20px 0; }
+        .hero-rows { display: grid; gap: 14px; }
+        .hero-row { display: flex; justify-content: space-between; align-items: center; font-size: .88rem; }
+        .hero-row span:first-child { color: #B7C8E0; }
+        .hero-row span:last-child { font-weight: 600; color: var(--white); }
+        .hero-bar { margin-top: 22px; }
+        .hero-bar-label { display: flex; justify-content: space-between; font-size: .7rem; color: var(--steel); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+        .hero-bar-track { height: 8px; border-radius: 99px; background: rgba(255,255,255,.15); overflow: hidden; }
+        .hero-bar-fill { height: 100%; width: 8.33%; background: linear-gradient(90deg, var(--steel), var(--white)); border-radius: 99px; }
+
+        /* Stat strip */
+        .stat-strip { position: relative; z-index: 3; margin-top: -62px; }
+        .stat-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+        }
+        .stat-card {
+            background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 24px 22px; box-shadow: var(--shadow); text-align: center;
+        }
+        .stat-card .number { font-family: var(--display); font-size: 1.7rem; font-weight: 700; color: var(--navy-900); line-height: 1.15; }
+        .stat-card .label { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-top: 6px; font-weight: 600; }
+
+        /* ---------- Sections ---------- */
+        section { padding: 96px 0; }
+        .section-head { max-width: 720px; margin-bottom: 48px; }
+        .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+        .kicker { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--navy-600); margin-bottom: 12px; }
+        .kicker.on-dark { color: var(--steel); }
+        .section-head h2 { font-family: var(--display); font-size: clamp(1.75rem, 3.6vw, 2.6rem); line-height: 1.2; color: var(--navy-900); margin-bottom: 14px; }
+        .section-head h2.on-dark { color: var(--white); }
+        .section-head p { color: var(--muted); font-size: .98rem; }
+        .section-head p.on-dark { color: #B7C8E0; }
+
+        /* Why */
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .why-card {
+            border: 1px solid var(--border); border-radius: var(--radius); padding: 30px 28px;
+            background: var(--white); transition: transform .25s, box-shadow .25s, border-color .25s;
+        }
+        .why-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--navy-700); }
+        .why-icon {
+            width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center;
+            background: var(--navy-900); color: var(--white); font-size: 1.2rem; margin-bottom: 20px;
+        }
+        .why-card h3 { font-family: var(--display); font-size: 1.08rem; color: var(--navy-900); margin-bottom: 10px; }
+        .why-card p { font-size: .9rem; color: var(--muted); }
+        .why-callout {
+            margin-top: 28px; background: var(--navy-900); color: var(--white);
+            border-radius: var(--radius); padding: 30px 34px;
+            display: flex; align-items: center; gap: 22px; border-left: 4px solid var(--steel);
+        }
+        .why-callout i { color: var(--steel); font-size: 1.5rem; flex: none; }
+        .why-callout p { font-size: .98rem; color: #D7E2F0; }
+        .why-callout strong { color: var(--white); }
+
+        /* Plan / Timeline */
+        .dark-section {
+            background: linear-gradient(160deg, var(--navy-950), var(--navy-900) 65%, var(--navy-800));
+            color: var(--white); position: relative; overflow: hidden;
+        }
+        .dark-section::after {
+            content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
+            right: -180px; top: -180px; background: radial-gradient(circle, rgba(34,75,133,.4), transparent 70%); pointer-events: none;
+        }
+        .dark-section .container { position: relative; z-index: 1; }
+        .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; }
+        .timeline::before {
+            content: ""; position: absolute; top: 28px; left: 8%; right: 8%; height: 1px;
+            background: rgba(156,189,232,.35);
+        }
+        .timeline-item { position: relative; padding-top: 66px; }
+        .timeline-node {
+            position: absolute; top: 6px; left: 0; width: 44px; height: 44px; border-radius: 50%;
+            background: var(--navy-900); border: 2px solid var(--steel); color: var(--white);
+            display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: .9rem;
+            box-shadow: 0 0 0 6px var(--navy-900);
+        }
+        .timeline-item .when { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--steel); font-weight: 600; margin-bottom: 8px; }
+        .timeline-item h3 { font-family: var(--display); font-size: 1.15rem; margin-bottom: 10px; }
+        .timeline-item p { font-size: .9rem; color: #B7C8E0; }
+        .timeline-note {
+            margin-top: 44px; text-align: center; font-size: .88rem; color: #B7C8E0;
+            border-top: 1px solid rgba(255,255,255,.12); padding-top: 26px;
+        }
+        .timeline-note strong { color: var(--white); }
+
+        /* Calculator */
+        .calc-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: start; }
+        .calc-panel, .chart-panel {
+            background: var(--white); border: 1px solid var(--border); border-radius: 20px;
+            padding: 30px; box-shadow: var(--shadow);
+        }
+        .calc-panel h3, .chart-panel h3 { font-family: var(--display); font-size: 1.12rem; color: var(--navy-900); margin-bottom: 6px; }
+        .panel-sub { font-size: .82rem; color: var(--muted); margin-bottom: 24px; }
+        .control { margin-bottom: 24px; }
+        .control-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+        .control-head label { font-size: .86rem; font-weight: 600; color: var(--navy-900); }
+        .control-head .val { font-family: var(--display); font-weight: 700; font-size: 1.05rem; color: var(--navy-700); }
+        input[type="range"] {
+            width: 100%; height: 6px; border-radius: 99px; appearance: none;
+            background: linear-gradient(90deg, var(--navy-700) var(--pct, 30%), var(--ice) var(--pct, 30%));
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none; width: 20px; height: 20px; border-radius: 50%;
+            background: var(--navy-900); border: 3px solid var(--white);
+            box-shadow: 0 2px 8px rgba(10,22,43,.35); cursor: pointer;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px; height: 20px; border-radius: 50%;
+            background: var(--navy-900); border: 3px solid var(--white); cursor: pointer;
+        }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .chip {
+            padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border);
+            background: var(--paper); color: var(--navy-800); font-size: .78rem; font-weight: 600;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+        .chip:hover, .chip.active { background: var(--navy-900); color: var(--white); border-color: var(--navy-900); }
+        .chart-hero {
+            background: linear-gradient(145deg, var(--navy-900), var(--navy-700));
+            color: var(--white); border-radius: 16px; padding: 26px 28px; margin-bottom: 22px;
+            display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        }
+        .chart-hero .kicker-sm { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--steel); font-weight: 600; }
+        .chart-hero .big { font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.45rem); font-weight: 700; line-height: 1.15; margin-top: 4px; }
+        .chart-hero .side { text-align: right; }
+        .chart-hero .side div { font-size: .8rem; color: #C7D6EA; }
+        .chart-hero .side strong { display: block; font-size: 1.05rem; color: var(--white); }
+        .chart-box { position: relative; height: 270px; }
+        .calc-disclaimer { font-size: .74rem; color: var(--muted); margin-top: 16px; text-align: center; }
+
+        /* Dashboard */
+        .tracker-section { background: var(--paper); }
+        .data-notice {
+            border-radius: 12px; padding: 14px 18px; margin-bottom: 24px; font-size: .86rem;
+            display: flex; align-items: center; gap: 12px;
+            background: var(--navy-900); color: var(--white);
+        }
+        .data-notice i { color: var(--steel); }
+        .data-notice.warn { background: #1A2233; border-left: 4px solid var(--steel); }
+        .dash-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+        .dash-card {
+            background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 22px; box-shadow: 0 3px 14px rgba(10,22,43,.04);
+        }
+        .dash-card .label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+        .dash-card .value { font-family: var(--display); font-size: 1.55rem; font-weight: 700; color: var(--navy-900); margin-top: 6px; line-height: 1.2; }
+        .dash-card .sub { font-size: .76rem; color: var(--muted); margin-top: 4px; }
+        .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .panel {
+            background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 26px; box-shadow: 0 3px 14px rgba(10,22,43,.04); margin-bottom: 24px;
+        }
+        .panel h3 { font-family: var(--display); font-size: 1.05rem; color: var(--navy-900); margin-bottom: 4px; }
+        .panel .panel-hint { font-size: .8rem; color: var(--muted); margin-bottom: 20px; }
+        .progress-list { display: grid; gap: 14px; }
+        .progress-row { cursor: pointer; }
+        .progress-row:hover .p-name { color: var(--navy-600); }
+        .progress-meta { display: flex; justify-content: space-between; font-size: .84rem; margin-bottom: 7px; gap: 10px; }
+        .p-name { font-weight: 600; color: var(--navy-900); transition: color .2s; }
+        .p-amt { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+        .progress-track { height: 9px; border-radius: 99px; background: var(--ice); overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--navy-800), var(--navy-600)); border-radius: 99px; }
+        .empty-box { text-align: center; padding: 30px 18px; }
+        .empty-box i { font-size: 1.7rem; color: var(--navy-700); margin-bottom: 12px; }
+        .empty-box h4 { font-family: var(--display); color: var(--navy-900); font-size: 1rem; margin-bottom: 6px; }
+        .empty-box p { font-size: .86rem; color: var(--muted); max-width: 430px; margin: 0 auto 18px; }
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+        th {
+            text-align: left; padding: 11px 10px; background: var(--navy-900); color: var(--white);
+            font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; white-space: nowrap;
+        }
+        th:first-child { border-radius: 8px 0 0 8px; }
+        th:last-child { border-radius: 0 8px 8px 0; }
+        td { padding: 11px 10px; border-bottom: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+        tr:last-child td { border-bottom: none; }
+        .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; font-size: .76rem; color: var(--muted); }
+        .legend span { display: inline-flex; align-items: center; gap: 7px; }
+        .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+        .legend .paid { background: var(--navy-800); }
+        .legend .part { background: var(--steel); }
+        .legend .unpaid { background: var(--paper); border: 1px solid #B8C3D4; }
+        .legend .future { background: transparent; border: 1px dashed #B8C3D4; }
+        .month-grid th, .month-grid td { text-align: center; padding: 9px 6px; }
+        .month-grid th:first-child, .month-grid td:first-child { text-align: left; padding-left: 12px; font-weight: 600; color: var(--navy-900); }
+        .cell { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; font-size: .72rem; }
+        .cell.paid { background: var(--navy-800); color: var(--white); }
+        .cell.part { background: var(--steel); color: var(--navy-950); }
+        .cell.unpaid { background: var(--paper); border: 1px solid #C6D0DF; color: var(--muted); }
+        .cell.future { border: 1px dashed #C6D0DF; color: #A8B5C8; }
+        .individual-trackers { display: grid; gap: 14px; }
+        .ind-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+        .ind-card:hover { border-color: var(--navy-700); box-shadow: var(--shadow); }
+        .ind-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
+        .ind-name { font-weight: 600; font-size: .88rem; color: var(--navy-900); }
+        .ind-badge { font-size: .68rem; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--ice); color: var(--navy-800); }
+        .ind-months { display: flex; flex-wrap: wrap; gap: 5px; }
+
+        /* Pledge CTA */
+        .pledge-section {
+            background: linear-gradient(155deg, var(--navy-950), var(--navy-800));
+            color: var(--white); text-align: center; position: relative; overflow: hidden;
+        }
+        .pledge-section::before {
+            content: ""; position: absolute; inset: 0; opacity: .06;
+            background-image: radial-gradient(circle at 50% 50%, #fff 1px, transparent 1px);
+            background-size: 26px 26px; pointer-events: none;
+        }
+        .pledge-section .container { position: relative; z-index: 1; }
+        .pledge-section h2 { font-family: var(--display); font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: 16px; }
+        .pledge-section p { color: #C7D6EA; max-width: 640px; margin: 0 auto 30px; }
+        .pledge-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 28px; margin-top: 34px; font-size: .84rem; color: #C7D6EA; }
+        .pledge-points span { display: inline-flex; align-items: center; gap: 8px; }
+        .pledge-points i { color: var(--steel); }
+
+        /* Footer */
+        footer { background: var(--black); color: #A8B7CC; padding: 44px 0; }
+        .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+        .footer-brand { display: flex; align-items: center; gap: 14px; }
+        .footer-brand .brand-title { color: var(--white); }
+        .footer-note { font-size: .8rem; text-align: right; }
+        .footer-note strong { color: var(--white); font-weight: 600; }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed; inset: 0; z-index: 2000; background: rgba(5,11,22,.78);
+            backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: var(--white); border-radius: 20px; width: 100%; max-width: 520px;
+            max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg); animation: pop .2s ease;
+        }
+        @keyframes pop { from { transform: translateY(12px) scale(.98); opacity: 0; } to { transform: none; opacity: 1; } }
+        .modal-header {
+            background: var(--navy-900); color: var(--white); padding: 22px 26px;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        }
+        .modal-header h3 { font-family: var(--display); font-size: 1.12rem; }
+        .modal-close { background: rgba(255,255,255,.12); color: var(--white); border: none; width: 34px; height: 34px; border-radius: 8px; font-size: 1rem; }
+        .modal-close:hover { background: rgba(255,255,255,.24); }
+        .modal-body { padding: 26px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--navy-900); margin-bottom: 7px; }
+        .form-group input {
+            width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px;
+            font-family: inherit; font-size: .9rem; color: var(--text); background: var(--paper); outline: none;
+        }
+        .form-group input:focus { border-color: var(--navy-700); background: var(--white); }
+        .pledge-preview {
+            background: var(--paper); border: 1px dashed var(--border); border-radius: 12px;
+            padding: 16px; font-size: .84rem; color: var(--navy-900); margin-bottom: 18px; white-space: pre-wrap;
+        }
+        .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+        .modal-actions .btn { flex: 1; padding: 12px 16px; font-size: .85rem; }
+        .btn-light { background: var(--paper); color: var(--navy-900); border: 1px solid var(--border); }
+        .btn-light:hover { background: var(--ice); }
+        .modal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+        .modal-stat { background: var(--paper); border-radius: 10px; padding: 12px; text-align: center; }
+        .modal-stat .v { font-family: var(--display); font-weight: 700; font-size: 1rem; color: var(--navy-900); }
+        .modal-stat .l { font-size: .68rem; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+        .modal-section-label { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--muted); margin: 18px 0 10px; }
+        .badge-status { display: inline-block; font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 99px; }
+        .badge-status.active { background: var(--ice); color: var(--navy-800); }
+        .badge-status.future { background: var(--paper); color: var(--muted); }
+
+        .back-to-top {
+            position: fixed; bottom: 24px; right: 24px; width: 44px; height: 44px; border-radius: 50%;
+            background: var(--navy-900); color: var(--white); border: 1px solid rgba(255,255,255,.2);
+            box-shadow: var(--shadow-lg); display: none; place-items: center; z-index: 900;
+        }
+        .back-to-top.show { display: grid; }
+        .fade-up { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+        .fade-up.visible { opacity: 1; transform: none; }
+
+        @media (max-width: 960px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+            .hero { padding: 130px 0 110px; }
+            .hero-crest { display: none; }
+            .stat-grid, .dash-cards { grid-template-columns: repeat(2, 1fr); }
+            .why-grid, .timeline { grid-template-columns: 1fr; }
+            .timeline::before { display: none; }
+            .timeline-item { padding-top: 0; padding-left: 62px; min-height: 64px; }
+            .timeline-node { left: 0; top: 0; }
+            .calc-wrap, .dash-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
+            .nav-links {
+                display: none; position: absolute; top: 100%; left: 0; right: 0;
+                background: var(--navy-950); flex-direction: column; align-items: stretch;
+                gap: 0; padding: 12px 24px 20px; border-bottom: 1px solid rgba(255,255,255,.12);
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); }
+            .nav-links .nav-cta { text-align: center; margin-top: 12px; border-bottom: none; }
+            .nav-toggle { display: grid; place-items: center; }
+            section { padding: 72px 0; }
+            .hero-figure .amount { font-size: 2.1rem; }
+            .stat-grid { gap: 12px; }
+            .stat-card { padding: 18px 12px; }
+            .stat-card .number { font-size: 1.3rem; }
+            .why-callout { flex-direction: column; align-items: flex-start; }
+            .chart-hero .side { text-align: left; }
+            .footer-note { text-align: left; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Reusable crest symbol -->
+<svg style="display:none" aria-hidden="true">
+    <symbol id="crest" viewBox="0 0 60 70">
+        <path d="M30 2 L56 11 V34 C56 51 44 62 30 68 C16 62 4 51 4 34 V11 Z" fill="#102343" stroke="#9CBDE8" stroke-width="2.5"/>
+        <path d="M30 8 L50 15 V34 C50 47 41 56 30 61 C19 56 10 47 10 34 V15 Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+        <text x="30" y="38" text-anchor="middle" font-family="Cinzel, serif" font-size="17" font-weight="700" fill="#FFFFFF">SFC</text>
+        <line x1="19" y1="44" x2="41" y2="44" stroke="#9CBDE8" stroke-width="1.2"/>
+        <text x="30" y="54" text-anchor="middle" font-family="Poppins, sans-serif" font-size="8" letter-spacing="1" fill="#E4ECF7">19/22</text>
+    </symbol>
+</svg>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-inner">
+        <a href="#home" class="brand">
+            <svg class="brand-crest"><use href="#crest"/></svg>
+            <div class="brand-text">
+                <span class="brand-title">SMART FC</span>
+                <span class="brand-sub">SMASOBA • SMS Alumni 2019/22</span>
+            </div>
+        </a>
+        <div class="nav-links" id="navLinks">
+            <a href="#why">Why 5K</a>
+            <a href="#plan">The Plan</a>
+            <a href="#numbers">See the Numbers</a>
+            <a href="#tracker">Live Tracker</a>
+            <a href="#pledge" class="nav-cta">I'm In</a>
+        </div>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero" id="home">
+    <svg class="hero-crest"><use href="#crest"/></svg>
+    <div class="container hero-inner">
+        <div>
+            <div class="eyebrow"><span class="dot"></span> SMART FC • SMASOBA League • SMS Alumni Class of 2019/22</div>
+            <h1>5,000 A MONTH.<span class="line-accent">BACK SMART FC.</span></h1>
+            <p class="hero-lead">
+                This year we couldn't take <strong>SMART FC</strong> to the <strong>SMASOBA League</strong> — not for lack of spirit,
+                but because the funds came together too late. So here is a simple, steady way to change that:
+                <strong>5,000 UGX every month</strong>, together, until we show up in December fully funded.
+            </p>
+            <div class="hero-actions">
+                <button class="btn btn-white" onclick="openPledgeModal()"><i class="fa-solid fa-hand-holding-heart"></i> Count Me In</button>
+                <a href="#numbers" class="btn btn-outline"><i class="fa-solid fa-chart-column"></i> See the Numbers</a>
+            </div>
+        </div>
+        <div class="hero-card">
+            <div class="hero-card-top">
+                <div>
+                    <div class="hero-card-kicker">SMART FC • December Edition Fund</div>
+                    <div class="hero-card-title">Our Monthly Commitment</div>
+                </div>
+                <svg class="hero-card-badge"><use href="#crest"/></svg>
+            </div>
+            <div class="hero-figure"><span class="amount" id="heroMonthly">5,000</span><span class="unit">UGX / month / member</span></div>
+            <div class="hero-figure-sub">Small enough for everyone. Big enough together.</div>
+            <div class="hero-divider"></div>
+            <div class="hero-rows">
+                <div class="hero-row"><span>Drive begins</span><span id="heroStart">January 2027</span></div>
+                <div class="hero-row"><span>Months of saving</span><span id="heroMonths">12 months</span></div>
+                <div class="hero-row"><span>Per member by edition</span><span id="heroPerMember">60,000 UGX</span></div>
+                <div class="hero-row"><span>Target</span><span id="heroEdition">December 2027 SMASOBA</span></div>
+            </div>
+            <div class="hero-bar">
+                <div class="hero-bar-label"><span>Month 1 of 12</span><span id="heroBarPct">8% of the road</span></div>
+                <div class="hero-bar-track"><div class="hero-bar-fill"></div></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Stat strip -->
+<div class="stat-strip">
+    <div class="container stat-grid">
+        <div class="stat-card"><div class="number" id="statMonthly">5,000</div><div class="label">UGX per month</div></div>
+        <div class="stat-card"><div class="number" id="statMonths">12</div><div class="label">Months to December</div></div>
+        <div class="stat-card"><div class="number" id="statPerMember">60,000</div><div class="label">UGX per member</div></div>
+        <div class="stat-card"><div class="number" id="statTarget">Dec 2027</div><div class="label">Next SMASOBA Edition</div></div>
+    </div>
+</div>
+
+<!-- Why -->
+<section id="why">
+    <div class="container">
+        <div class="section-head">
+            <div class="kicker">Why We're Doing This</div>
+            <h2>A small habit that protects our big day</h2>
+            <p>One league, one class, one shared responsibility. No last-minute scramble, no heavy single payment — just a steady contribution we can all carry.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card fade-up">
+                <div class="why-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                <h3>No More Last-Minute Scramble</h3>
+                <p>By saving from January, the December edition is funded long before kick-off. We plan the fixtures, jerseys, transport and awards with confidence instead of guessing.</p>
+            </div>
+            <div class="why-card fade-up">
+                <div class="why-icon"><i class="fa-solid fa-users"></i></div>
+                <h3>Everyone Carries a Piece</h3>
+                <p>5,000 UGX is within reach for every member of the class of 2019/22. When many small streams come together, they become a fund no single person has to carry alone.</p>
+            </div>
+            <div class="why-card fade-up">
+                <div class="why-icon"><i class="fa-solid fa-eye"></i></div>
+                <h3>Open Books, Shared Trust</h3>
+                <p>Every contribution is recorded right here on this page. Anyone can see what has come in, what is still pending, and how the class is progressing toward December.</p>
+            </div>
+        </div>
+        <div class="why-callout fade-up">
+            <i class="fa-solid fa-quote-left"></i>
+            <p><strong>SMART FC didn't lose the SMASOBA spirit this year — we only lost the timing.</strong> This is our own fix, led by our own class, starting with the decision we make tonight.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Plan -->
+<section id="plan" class="dark-section">
+    <div class="container">
+        <div class="section-head center">
+            <div class="kicker on-dark">The Road to December 2027</div>
+            <h2 class="on-dark">Three steps. One funded edition.</h2>
+            <p class="on-dark">Simple enough to start tonight, clear enough to track all year.</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item fade-up">
+                <div class="timeline-node">01</div>
+                <div class="when">Tonight • December 2026</div>
+                <h3>Make the Pledge</h3>
+                <p>Sign up for 5,000 UGX a month. Drop your name in the class group so we know who is in and can set the target together.</p>
+            </div>
+            <div class="timeline-item fade-up">
+                <div class="timeline-node">02</div>
+                <div class="when">January – November 2027</div>
+                <h3>Save Every Month</h3>
+                <p>Send your 5,000 UGX by Mobile Money each month to the class treasurer. Each payment is logged on the live tracker below within days.</p>
+            </div>
+            <div class="timeline-item fade-up">
+                <div class="timeline-node">03</div>
+                <div class="when">December 2027</div>
+                <h3>SMART FC Takes the Pitch</h3>
+                <p>We arrive at the SMASOBA League with the fund ready — fixtures, kits, venue, food and prizes taken care of, and a class that built it together.</p>
+            </div>
+        </div>
+        <div class="timeline-note">
+            <strong>White, black and dark blue.</strong> The SMART FC colours, worn by SMS Alumni Class of 2019/22 — carried into a league that keeps showing up.
+        </div>
+    </div>
+</section>
+
+<!-- Calculator -->
+<section id="numbers">
+    <div class="container">
+        <div class="section-head center">
+            <div class="kicker">See the Numbers</div>
+            <h2>What happens when we all show up?</h2>
+            <p>Move the sliders during the meeting — or tap a class-size shortcut — to see what the fund looks like by December 2027.</p>
+        </div>
+        <div class="calc-wrap">
+            <div class="calc-panel fade-up">
+                <h3>Build the projection</h3>
+                <p class="panel-sub">Try different turnouts and monthly amounts.</p>
+                <div class="control">
+                    <div class="control-head"><label for="calcMembers">Members contributing</label><span class="val" id="calcMembersVal">25</span></div>
+                    <input type="range" id="calcMembers" min="1" max="60" value="25">
+                    <div class="chips" id="memberChips">
+                        <button class="chip" data-members="10">10 members</button>
+                        <button class="chip" data-members="20">20 members</button>
+                        <button class="chip active" data-members="25">25 members</button>
+                        <button class="chip" data-members="35">35 members</button>
+                        <button class="chip" data-members="50">50 members</button>
+                    </div>
+                </div>
+                <div class="control">
+                    <div class="control-head"><label for="calcAmount">Monthly per member (UGX)</label><span class="val" id="calcAmountVal">5,000</span></div>
+                    <input type="range" id="calcAmount" min="1000" max="20000" step="500" value="5000">
+                </div>
+                <div class="control" style="margin-bottom:0">
+                    <div class="control-head"><label for="calcMonths">Months of saving</label><span class="val" id="calcMonthsVal">12</span></div>
+                    <input type="range" id="calcMonths" min="1" max="12" value="12">
+                </div>
+            </div>
+            <div class="chart-panel fade-up">
+                <div class="chart-hero">
+                    <div>
+                        <div class="kicker-sm">Projected fund by December 2027</div>
+                        <div class="big" id="calcTotal">1,500,000 UGX</div>
+                    </div>
+                    <div class="side">
+                        <div>Each member puts in <strong id="calcPerPerson">60,000 UGX</strong></div>
+                        <div>Monthly inflow <strong id="calcMonthlyIn">125,000 UGX</strong></div>
+                    </div>
+                </div>
+                <h3>Month-by-month growth</h3>
+                <p class="panel-hint">How the class pot builds up month after month.</p>
+                <div class="chart-box"><canvas id="growthChart"></canvas></div>
+                <div class="calc-disclaimer">Illustrative projection based on the sliders. Actual totals are shown in the live tracker below.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Live Tracker -->
+<section id="tracker" class="tracker-section">
+    <div class="container">
+        <div class="section-head">
+            <div class="kicker">Transparent Contributions</div>
+            <h2>The Live SMART FC Fund Tracker</h2>
+            <p>Every member and every payment appears here as it is recorded — just like a class ledger that anyone can open from their phone.</p>
+        </div>
+        <div class="data-notice" id="dataNotice">
+            <i class="fa-solid fa-circle-info"></i>
+            <span id="dataNoticeText">The ledger is open for the January–December 2027 drive. Pledges are being gathered now; contributions will appear here as they are recorded.</span>
+        </div>
+        <div class="dash-cards" id="statCards"></div>
+        <div class="dash-grid">
+            <div>
+                <div class="panel fade-up">
+                    <h3>Member Progress</h3>
+                    <p class="panel-hint">Tap a name to see their full contribution history.</p>
+                    <div class="progress-list" id="progressList"></div>
+                </div>
+                <div class="panel fade-up">
+                    <h3>Payment Ledger</h3>
+                    <p class="panel-hint">Most recent contributions recorded.</p>
+                    <div class="table-scroll">
+                        <table>
+                            <thead><tr><th>Date</th><th>Member</th><th>Month</th><th>Amount</th></tr></thead>
+                            <tbody id="paymentTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="panel fade-up">
+                    <h3>Month-by-Month Grid</h3>
+                    <p class="panel-hint">The full road from January to December 2027.</p>
+                    <div class="legend">
+                        <span><i class="paid"></i> Paid</span>
+                        <span><i class="part"></i> Part payment</span>
+                        <span><i class="unpaid"></i> Not yet paid</span>
+                        <span><i class="future"></i> Upcoming</span>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="month-grid" id="monthGrid"></table>
+                    </div>
+                </div>
+                <div class="panel fade-up">
+                    <h3>Individual Trackers</h3>
+                    <p class="panel-hint">One card per member, month by month.</p>
+                    <div class="individual-trackers" id="individualTrackers"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pledge CTA -->
+<section id="pledge" class="pledge-section">
+    <div class="container">
+        <div class="kicker on-dark">The Decision Tonight</div>
+        <h2>5,000 a month. Together till December.</h2>
+        <p>Be one of the founding backers of <strong>SMART FC</strong> — SMS Alumni Class of 2019/22. One pledge turns into one message in the group, and one message turns into a December edition we can all be proud of.</p>
+        <button class="btn btn-white" onclick="openPledgeModal()"><i class="fa-solid fa-check"></i> I'm In — Draft My Pledge</button>
+        <div class="pledge-points">
+            <span><i class="fa-solid fa-mobile-screen-button"></i> Pay by Mobile Money</span>
+            <span><i class="fa-solid fa-file-invoice"></i> Logged publicly on this page</span>
+            <span><i class="fa-solid fa-trophy"></i> Fully funded December 2027 SMASOBA</span>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <svg class="brand-crest"><use href="#crest"/></svg>
+            <div class="brand-text">
+                <span class="brand-title">SMART FC</span>
+                <span class="brand-sub">SMASOBA • SMS Alumni 2019/22</span>
+            </div>
+        </div>
+        <div class="footer-note">
+            <strong>SMART FC • St. Mary's Seminary Virika — SMS Alumni Class of 2019/22</strong><br>
+            Built for the December 2027 SMASOBA League • White • Black • Dark Blue
+        </div>
+    </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- Member detail modal -->
+<div class="modal-overlay" id="memberModal">
+    <div class="modal">
+        <div class="modal-header"><h3 id="modalTitle">Member</h3><button class="modal-close" onclick="closeModal('memberModal')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<!-- Pledge modal -->
+<div class="modal-overlay" id="pledgeModal">
+    <div class="modal">
+        <div class="modal-header"><h3>Count Me In — 5,000 UGX / Month</h3><button class="modal-close" onclick="closeModal('pledgeModal')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="pledgeName">Your name (as you want it in the class group)</label>
+                <input type="text" id="pledgeName" placeholder="e.g. Albert Mugarura" oninput="updatePledgePreview()">
+            </div>
+            <div class="form-group">
+                <label for="pledgePhone">Phone number (optional)</label>
+                <input type="tel" id="pledgePhone" placeholder="e.g. 0772 000 000" oninput="updatePledgePreview()">
+            </div>
+            <div class="modal-section-label">Your pledge message — ready to paste in the class group</div>
+            <div class="pledge-preview" id="pledgePreview"></div>
+            <div class="modal-actions">
+                <button class="btn btn-light" onclick="copyPledge()"><i class="fa-solid fa-copy"></i> Copy Message</button>
+                <button class="btn btn-navy" onclick="sendPledgeWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ============================================================================
+   SMASOBA 2019/22 — CONFIG
+   Edit these values to personalise the site. To connect a live Google Sheet,
+   paste the two published CSV links into membersUrl / paymentsUrl (see README).
+   ============================================================================ */
+const CONFIG = {
+    groupName: "SMART FC — SMASOBA 2019/22",
+    teamName: "SMART FC",
+    school: "St. Mary's Seminary Virika",
+    className: "SMS Alumni Class of 2019/22",
+    monthly: 5000,
+    currency: "UGX",
+    groupStart: "2027-01",       // first contribution month
+    editionMonth: "2027-12",     // December 2027 edition
+    asOf: null,                  // null = current calendar month; or e.g. "2027-03"
+    membersUrl: "",              // published Google Sheet CSV for Members
+    paymentsUrl: "",             // published Google Sheet CSV for Payments
+    whatsappNumber: ""           // optional treasurer number, e.g. "256772000000"
+};
+
+/* ------------------------------ Helpers ---------------------------------- */
+const fmt = n => Number(n || 0).toLocaleString("en-UG");
+const monthKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+const monthName = key => {
+    const [y, m] = key.split("-").map(Number);
+    return new Date(y, m - 1, 1).toLocaleString("en-UG", { month: "long", year: "numeric" });
+};
+const shortMonth = key => {
+    const [y, m] = key.split("-").map(Number);
+    return new Date(y, m - 1, 1).toLocaleString("en-UG", { month: "short" });
+};
+const addMonths = (key, n) => {
+    const [y, m] = key.split("-").map(Number);
+    const d = new Date(y, m - 1 + n, 1);
+    return monthKey(d);
+};
+const diffMonths = (a, b) => {
+    const [ay, am] = a.split("-").map(Number);
+    const [by, bm] = b.split("-").map(Number);
+    return (by - ay) * 12 + (bm - am);
+};
+const escapeHtml = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[c]));
+
+const MONTHS = Array.from({ length: diffMonths(CONFIG.groupStart, CONFIG.editionMonth) + 1 },
+    (_, i) => addMonths(CONFIG.groupStart, i));
+const TOTAL_MONTHS = MONTHS.length;
+const AS_OF = CONFIG.asOf || monthKey(new Date());
+
+function parseCSV(text) {
+    const rows = [];
+    let row = [], field = "", quoted = false;
+    text = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (quoted) {
+            if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+            else if (c === '"') quoted = false;
+            else field += c;
+        } else if (c === '"') quoted = true;
+        else if (c === ",") { row.push(field.trim()); field = ""; }
+        else if (c === "\n") { row.push(field.trim()); if (row.some(v => v !== "")) rows.push(row); row = []; field = ""; }
+        else field += c;
+    }
+    row.push(field.trim());
+    if (row.some(v => v !== "")) rows.push(row);
+    if (!rows.length) return [];
+    const headers = rows[0].map(h => h.toLowerCase().trim());
+    return rows.slice(1).map(cols => Object.fromEntries(headers.map((h, i) => [h, cols[i] || ""])));
+}
+
+async function loadSource(url, fallbackPath, cacheKey) {
+    try {
+        const res = await fetch(url || fallbackPath, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const text = await res.text();
+        localStorage.setItem(cacheKey, text);
+        return { text, live: !!url, ok: true };
+    } catch (err) {
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) return { text: cached, live: false, ok: true };
+        return { text: "", live: false, ok: false };
+    }
+}
+
+/* --------------------------- Hero + Stats -------------------------------- */
+function renderStaticLabels() {
+    const perMember = CONFIG.monthly * TOTAL_MONTHS;
+    document.getElementById("heroMonthly").textContent = fmt(CONFIG.monthly);
+    document.getElementById("heroStart").textContent = monthName(CONFIG.groupStart);
+    document.getElementById("heroMonths").textContent = `${TOTAL_MONTHS} months`;
+    document.getElementById("heroPerMember").textContent = `${fmt(perMember)} ${CONFIG.currency}`;
+    document.getElementById("heroEdition").textContent = `${monthName(CONFIG.editionMonth)} SMASOBA League`;
+    document.getElementById("heroBarPct").textContent = `${Math.round(100 / TOTAL_MONTHS)}% of the road`;
+    document.getElementById("statMonthly").textContent = fmt(CONFIG.monthly);
+    document.getElementById("statMonths").textContent = TOTAL_MONTHS;
+    document.getElementById("statPerMember").textContent = fmt(perMember);
+    document.getElementById("statTarget").textContent = shortMonth(CONFIG.editionMonth) + " " + CONFIG.editionMonth.slice(0, 4);
+}
+
+/* --------------------------- Calculator --------------------------------- */
+let growthChart = null;
+function updateRangeFill(el) {
+    const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+    el.style.setProperty("--pct", pct + "%");
+}
+function renderCalculator() {
+    const count = Number(document.getElementById("calcMembers").value);
+    const amount = Number(document.getElementById("calcAmount").value);
+    const months = Number(document.getElementById("calcMonths").value);
+    document.getElementById("calcMembersVal").textContent = count;
+    document.getElementById("calcAmountVal").textContent = fmt(amount);
+    document.getElementById("calcMonthsVal").textContent = months;
+    const total = count * amount * months;
+    document.getElementById("calcTotal").textContent = `${fmt(total)} ${CONFIG.currency}`;
+    document.getElementById("calcPerPerson").textContent = `${fmt(amount * months)} ${CONFIG.currency}`;
+    document.getElementById("calcMonthlyIn").textContent = `${fmt(count * amount)} ${CONFIG.currency}`;
+    document.querySelectorAll("#memberChips .chip").forEach(c => c.classList.toggle("active", Number(c.dataset.members) === count));
+    ["calcMembers", "calcAmount", "calcMonths"].forEach(id => updateRangeFill(document.getElementById(id)));
+
+    const labels = MONTHS.slice(0, months).map(shortMonth);
+    const data = labels.map((_, i) => count * amount * (i + 1));
+    const ctx = document.getElementById("growthChart").getContext("2d");
+    if (growthChart) growthChart.destroy();
+    growthChart = new Chart(ctx, {
+        type: "bar",
+        data: {
+            labels,
+            datasets: [{
+                label: "Class fund (UGX)",
+                data,
+                backgroundColor: data.map((_, i) => i === data.length - 1 ? "#0A162B" : "#224B85"),
+                borderRadius: 6,
+                maxBarThickness: 34
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: { callbacks: { label: c => fmt(c.parsed.y) + " " + CONFIG.currency } }
+            },
+            scales: {
+                x: { grid: { display: false }, ticks: { color: "#5A687E", font: { size: 11 } } },
+                y: {
+                    beginAtZero: true,
+                    grid: { color: "#E4ECF7" },
+                    ticks: { color: "#5A687E", font: { size: 11 }, callback: v => v >= 1000000 ? (v / 1000000) + "M" : v >= 1000 ? (v / 1000) + "k" : v }
+                }
+            }
+        }
+    });
+}
+
+/* --------------------------- Dashboard ---------------------------------- */
+let DATA = { members: [], payments: [], warnings: [], live: false };
+
+function normalise(memberRows, paymentRows) {
+    const members = [], warnings = [];
+    const names = new Set();
+    memberRows.forEach((r, i) => {
+        const name = (r.name || "").trim();
+        if (!name) { if (Object.values(r).some(Boolean)) warnings.push(`Members row ${i + 2}: missing Name`); return; }
+        if (names.has(name.toLowerCase())) { warnings.push(`Members row ${i + 2}: duplicate name "${name}"`); return; }
+        names.add(name.toLowerCase());
+        const monthlyOverride = Number(String(r.monthly || "").replace(/[^0-9]/g, ""));
+        members.push({
+            name,
+            role: (r.role || "Member").trim(),
+            photo: (r.photo || "").trim(),
+            joined: /^\d{4}-\d{2}$/.test(r.joined || "") ? r.joined : CONFIG.groupStart,
+            status: (r.status || "Active").trim().toLowerCase() === "future" ? "Future" : "Active",
+            monthly: monthlyOverride > 0 ? monthlyOverride : CONFIG.monthly
+        });
+    });
+    const byName = new Map(members.map(m => [m.name.toLowerCase(), m]));
+    const payments = [];
+    paymentRows.forEach((r, i) => {
+        const member = (r.member || "").trim();
+        const month = (r.month || "").trim();
+        const amount = Number(String(r.amount || "").replace(/[^0-9]/g, ""));
+        if (!member || !/^\d{4}-\d{2}$/.test(month) || !amount) {
+            warnings.push(`Payments row ${i + 2}: needs Member, Month (YYYY-MM) and Amount`);
+            return;
+        }
+        if (!byName.has(member.toLowerCase())) { warnings.push(`Payments row ${i + 2}: "${member}" is not in Members`); return; }
+        payments.push({ date: (r.date || "").trim(), member: byName.get(member.toLowerCase()).name, month, amount });
+    });
+    return { members, payments, warnings };
+}
+
+function statusFor(member, month, paidMap) {
+    const key = `${member.name.toLowerCase()}|${month}`;
+    const amount = paidMap.get(key) || 0;
+    if (amount >= member.monthly) return "paid";
+    if (amount > 0) return "part";
+    if (month > AS_OF) return "future";
+    return "unpaid";
+}
+
+function renderDashboard() {
+    const { members, payments, warnings, live } = DATA;
+    const notice = document.getElementById("dataNotice");
+    const noticeText = document.getElementById("dataNoticeText");
+    if (warnings.length) {
+        notice.classList.add("warn");
+        noticeText.innerHTML = `<strong>Please check ${warnings.length} row(s):</strong> ${warnings.map(escapeHtml).join(" • ")}`;
+    } else if (live) {
+        notice.classList.remove("warn");
+        noticeText.textContent = "Live figures loaded from the class Google Sheet. Updated automatically whenever a payment is added.";
+    } else if (payments.length) {
+        notice.classList.remove("warn");
+        noticeText.textContent = "Showing saved data from the local ledger — connect a Google Sheet in CONFIG for live updates.";
+    } else {
+        notice.classList.remove("warn");
+        noticeText.textContent = "The ledger is open for the January–December 2027 drive. Pledges are being gathered now; contributions will appear here as they are recorded.";
+    }
+
+    const active = members.filter(m => m.status === "Active");
+    const paidMap = new Map();
+    payments.forEach(p => {
+        const k = `${p.member.toLowerCase()}|${p.month}`;
+        paidMap.set(k, (paidMap.get(k) || 0) + p.amount);
+    });
+    const total = payments.reduce((s, p) => s + p.amount, 0);
+    const expectedThisMonth = AS_OF >= CONFIG.groupStart && AS_OF <= CONFIG.editionMonth
+        ? active.reduce((s, m) => s + m.monthly, 0) : 0;
+    const thisMonth = payments.filter(p => p.month === AS_OF).reduce((s, p) => s + p.amount, 0);
+    const dueSoFar = active.reduce((s, m) => {
+        const months = MONTHS.filter(mo => mo <= AS_OF);
+        return s + months.reduce((a, mo) => a + m.monthly, 0);
+    }, 0);
+    const pct = dueSoFar > 0 ? Math.min(100, Math.round(total / dueSoFar * 100)) : 0;
+    const goal = active.length * CONFIG.monthly * TOTAL_MONTHS;
+
+    document.getElementById("statCards").innerHTML = `
+        <div class="dash-card"><div class="label">Total in the fund</div><div class="value">${fmt(total)}</div><div class="sub">${CONFIG.currency} collected to date</div></div>
+        <div class="dash-card"><div class="label">Active members</div><div class="value">${active.length}</div><div class="sub">of ${members.length} on the roster</div></div>
+        <div class="dash-card"><div class="label">Collected for ${monthName(AS_OF)}</div><div class="value">${fmt(thisMonth)}</div><div class="sub">${fmt(expectedThisMonth)} expected / month</div></div>
+        <div class="dash-card"><div class="label">December 2027 goal</div><div class="value">${fmt(goal)}</div><div class="sub">${pct}% of amounts due so far</div></div>`;
+
+    const progressEl = document.getElementById("progressList");
+    if (!active.length) {
+        progressEl.innerHTML = `<div class="empty-box">
+            <i class="fa-solid fa-people-group"></i>
+            <h4>The roster opens with your pledge</h4>
+            <p>Once members are added to the class sheet, each person's progress toward December 2027 appears here automatically.</p>
+            <button class="btn btn-navy" onclick="openPledgeModal()">Draft My Pledge</button>
+        </div>`;
+    } else {
+        progressEl.innerHTML = active.map(m => {
+            const paid = payments.filter(p => p.member.toLowerCase() === m.name.toLowerCase()).reduce((s, p) => s + p.amount, 0);
+            const target = m.monthly * TOTAL_MONTHS;
+            const p = Math.min(100, Math.round(paid / target * 100));
+            return `<div class="progress-row" onclick="openMemberModal('${escapeHtml(m.name).replace(/'/g, "\\'")}')">
+                <div class="progress-meta"><span class="p-name">${escapeHtml(m.name)} ${m.role !== "Member" ? `<span style="font-weight:400;color:#5A687E;font-size:.76rem">• ${escapeHtml(m.role)}</span>` : ""}</span>
+                <span class="p-amt">${fmt(paid)} / ${fmt(target)}</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:${p}%"></div></div>
+            </div>`;
+        }).join("");
+    }
+
+    const payBody = document.getElementById("paymentTable");
+    payBody.innerHTML = payments.length
+        ? [...payments].reverse().slice(0, 20).map(p => `<tr>
+            <td>${escapeHtml(p.date || "—")}</td><td>${escapeHtml(p.member)}</td>
+            <td>${escapeHtml(monthName(p.month))}</td><td><strong>${fmt(p.amount)}</strong></td></tr>`).join("")
+        : `<tr><td colspan="4" style="text-align:center;padding:26px;color:#5A687E">No payments recorded yet — January 2027 starts the drive.</td></tr>`;
+
+    const grid = document.getElementById("monthGrid");
+    grid.innerHTML = `<thead><tr><th>Member</th>${MONTHS.map(m => `<th>${shortMonth(m)}</th>`).join("")}<th>Total</th></tr></thead>
+        <tbody>${active.length ? active.map(m => {
+            const paid = payments.filter(p => p.member.toLowerCase() === m.name.toLowerCase()).reduce((s, p) => s + p.amount, 0);
+            return `<tr><td>${escapeHtml(m.name)}</td>${MONTHS.map(mo => {
+                const st = statusFor(m, mo, paidMap);
+                const icon = st === "paid" ? '<i class="fa-solid fa-check"></i>' : st === "part" ? "½" : st === "future" ? "" : "–";
+                return `<td><span class="cell ${st}" title="${monthName(mo)}: ${st}">${icon}</span></td>`;
+            }).join("")}<td><strong>${fmt(paid)}</strong></td></tr>`;
+        }).join("") : `<tr><td colspan="${TOTAL_MONTHS + 2}" style="text-align:center;padding:26px;color:#5A687E">Member rows will appear here once the class roster is added.</td></tr>`}</tbody>`;
+
+    const indEl = document.getElementById("individualTrackers");
+    indEl.innerHTML = active.length ? active.map(m => {
+        const paid = payments.filter(p => p.member.toLowerCase() === m.name.toLowerCase()).reduce((s, p) => s + p.amount, 0);
+        const done = MONTHS.filter(mo => statusFor(m, mo, paidMap) === "paid").length;
+        return `<div class="ind-card" onclick="openMemberModal('${escapeHtml(m.name).replace(/'/g, "\\'")}')">
+            <div class="ind-head"><span class="ind-name">${escapeHtml(m.name)}</span><span class="ind-badge">${done}/${TOTAL_MONTHS} months • ${fmt(paid)}</span></div>
+            <div class="ind-months">${MONTHS.map(mo => `<span class="cell ${statusFor(m, mo, paidMap)}" style="width:22px;height:22px;font-size:.65rem">${statusFor(m, mo, paidMap) === "paid" ? '<i class="fa-solid fa-check"></i>' : statusFor(m, mo, paidMap) === "part" ? "½" : ""}</span>`).join("")}</div>
+        </div>`;
+    }).join("") : `<div class="empty-box" style="padding:14px"><p style="margin:0">Individual trackers appear as members join the sheet.</p></div>`;
+}
+
+function openMemberModal(name) {
+    const m = DATA.members.find(x => x.name.toLowerCase() === name.toLowerCase());
+    if (!m) return;
+    const paidMap = new Map();
+    DATA.payments.forEach(p => {
+        const k = `${p.member.toLowerCase()}|${p.month}`;
+        paidMap.set(k, (paidMap.get(k) || 0) + p.amount);
+    });
+    const mine = DATA.payments.filter(p => p.member.toLowerCase() === m.name.toLowerCase()).sort((a, b) => a.month.localeCompare(b.month));
+    const total = mine.reduce((s, p) => s + p.amount, 0);
+    const done = MONTHS.filter(mo => statusFor(m, mo, paidMap) === "paid").length;
+    const target = m.monthly * TOTAL_MONTHS;
+    document.getElementById("modalTitle").textContent = m.name;
+    document.getElementById("modalBody").innerHTML = `
+        <span class="badge-status ${m.status === "Active" ? "active" : "future"}">${escapeHtml(m.role)} • ${m.status}</span>
+        <div class="modal-stats" style="margin-top:18px">
+            <div class="modal-stat"><div class="v">${fmt(total)}</div><div class="l">Paid (${CONFIG.currency})</div></div>
+            <div class="modal-stat"><div class="v">${done}/${TOTAL_MONTHS}</div><div class="l">Months complete</div></div>
+            <div class="modal-stat"><div class="v">${fmt(target)}</div><div class="l">December goal</div></div>
+        </div>
+        <div class="modal-section-label">Monthly status</div>
+        <div class="ind-months">${MONTHS.map(mo => {
+            const st = statusFor(m, mo, paidMap);
+            return `<span class="cell ${st}" title="${monthName(mo)}: ${st}">${st === "paid" ? '<i class="fa-solid fa-check"></i>' : st === "part" ? "½" : st === "future" ? "" : "–"}</span>`;
+        }).join("")}</div>
+        <div class="modal-section-label">Payments</div>
+        ${mine.length ? `<div class="table-scroll"><table><thead><tr><th>Date</th><th>Month</th><th>Amount</th></tr></thead><tbody>
+            ${[...mine].reverse().map(p => `<tr><td>${escapeHtml(p.date || "—")}</td><td>${escapeHtml(monthName(p.month))}</td><td><strong>${fmt(p.amount)}</strong></td></tr>`).join("")}
+        </tbody></table></div>` : `<p style="font-size:.86rem;color:#5A687E">No payments recorded yet.</p>`}`;
+    document.getElementById("memberModal").classList.add("open");
+}
+
+/* ------------------------------ Pledge ---------------------------------- */
+function pledgeText() {
+    const name = document.getElementById("pledgeName").value.trim() || "[Your Name]";
+    const phone = document.getElementById("pledgePhone").value.trim();
+    return `Count me in for ${CONFIG.teamName}!\n\nI commit ${fmt(CONFIG.monthly)} ${CONFIG.currency} per month from ${monthName(CONFIG.groupStart)} to ${monthName(CONFIG.editionMonth)} to back ${CONFIG.teamName} at the December 2027 SMASOBA League — ${CONFIG.className}, ${CONFIG.school}.\n\nWhite • Black • Dark Blue\n— ${name}${phone ? "\nPhone: " + phone : ""}`;
+}
+function updatePledgePreview() {
+    document.getElementById("pledgePreview").textContent = pledgeText();
+}
+function openPledgeModal() {
+    document.getElementById("pledgeModal").classList.add("open");
+    updatePledgePreview();
+    setTimeout(() => document.getElementById("pledgeName").focus(), 100);
+}
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+function copyPledge() {
+    const text = pledgeText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert("Pledge copied! Paste it in the class group."));
+    } else {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
+        alert("Pledge copied! Paste it in the class group.");
+    }
+}
+function sendPledgeWhatsApp() {
+    const num = CONFIG.whatsappNumber.replace(/[^0-9]/g, "");
+    window.open(`https://wa.me/${num}?text=${encodeURIComponent(pledgeText())}`, "_blank");
+}
+document.querySelectorAll(".modal-overlay").forEach(el => {
+    el.addEventListener("click", e => { if (e.target === el) el.classList.remove("open"); });
+});
+document.addEventListener("keydown", e => {
+    if (e.key === "Escape") document.querySelectorAll(".modal-overlay.open").forEach(el => el.classList.remove("open"));
+});
+
+/* ------------------------------ Init ------------------------------------ */
+async function init() {
+    renderStaticLabels();
+    ["calcMembers", "calcAmount", "calcMonths"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderCalculator);
+    });
+    document.querySelectorAll("#memberChips .chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+            document.getElementById("calcMembers").value = chip.dataset.members;
+            renderCalculator();
+        });
+    });
+    renderCalculator();
+
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+    navToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    const [m, p] = await Promise.all([
+        loadSource(CONFIG.membersUrl, "data/members.csv", "smasoba_members_cache"),
+        loadSource(CONFIG.paymentsUrl, "data/payments.csv", "smasoba_payments_cache")
+    ]);
+    const norm = normalise(parseCSV(m.text), parseCSV(p.text));
+    DATA = { ...norm, live: !!(CONFIG.membersUrl && CONFIG.paymentsUrl && m.live && p.live && m.ok && p.ok) };
+    renderDashboard();
+
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); } });
+    }, { threshold: .1 });
+    document.querySelectorAll(".fade-up").forEach(el => io.observe(el));
+
+    window.addEventListener("scroll", () => {
+        document.getElementById("backToTop").classList.toggle("show", window.scrollY > 500);
+    });
+}
+init();
+</script>
+</body>
+</html>
