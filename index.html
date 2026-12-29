@@ -46,7 +46,7 @@
         .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
         .display { font-family: var(--display); letter-spacing: 0.02em; }
 
-        /* ---------- Navbar ---------- */
+        /* ==== Navbar ==== */
         .navbar {
             position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
             background: rgba(5, 11, 22, 0.92);
@@ -77,7 +77,7 @@
             color: var(--white); width: 42px; height: 42px; border-radius: 10px; font-size: 1.1rem;
         }
 
-        /* ---------- Hero ---------- */
+        /* ==== Hero ==== */
         .hero {
             position: relative; overflow: hidden;
             padding: 155px 0 125px;
@@ -175,7 +175,7 @@
         .stat-card .number { font-family: var(--display); font-size: 1.7rem; font-weight: 700; color: var(--navy-900); line-height: 1.15; }
         .stat-card .label { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-top: 6px; font-weight: 600; }
 
-        /* ---------- Sections ---------- */
+        /* ==== Sections ==== */
         section { padding: 96px 0; }
         .section-head { max-width: 720px; margin-bottom: 48px; }
         .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
@@ -808,7 +808,7 @@ const CONFIG = {
     whatsappNumber: ""           // optional treasurer number, e.g. "256772000000"
 };
 
-/* ------------------------------ Helpers ---------------------------------- */
+/* ==== Helpers ==== */
 const fmt = n => Number(n || 0).toLocaleString("en-UG");
 const monthKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 const monthName = key => {
@@ -874,7 +874,7 @@ async function loadSource(url, fallbackPath, cacheKey) {
     }
 }
 
-/* --------------------------- Hero + Stats -------------------------------- */
+/* ==== Hero + Stats ==== */
 function renderStaticLabels() {
     const perMember = CONFIG.monthly * TOTAL_MONTHS;
     document.getElementById("heroMonthly").textContent = fmt(CONFIG.monthly);
@@ -889,7 +889,7 @@ function renderStaticLabels() {
     document.getElementById("statTarget").textContent = shortMonth(CONFIG.editionMonth) + " " + CONFIG.editionMonth.slice(0, 4);
 }
 
-/* --------------------------- Calculator --------------------------------- */
+/* ==== Calculator ==== */
 let growthChart = null;
 function updateRangeFill(el) {
     const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
@@ -943,7 +943,7 @@ function renderCalculator() {
     });
 }
 
-/* --------------------------- Dashboard ---------------------------------- */
+/* ==== Dashboard ==== */
 let DATA = { members: [], payments: [], warnings: [], live: false };
 
 function normalise(memberRows, paymentRows) {
@@ -1112,7 +1112,7 @@ function openMemberModal(name) {
     document.getElementById("memberModal").classList.add("open");
 }
 
-/* ------------------------------ Pledge ---------------------------------- */
+/* ==== Pledge ==== */
 function pledgeText() {
     const name = document.getElementById("pledgeName").value.trim() || "[Your Name]";
     const phone = document.getElementById("pledgePhone").value.trim();
@@ -1149,7 +1149,7 @@ document.addEventListener("keydown", e => {
     if (e.key === "Escape") document.querySelectorAll(".modal-overlay.open").forEach(el => el.classList.remove("open"));
 });
 
-/* ------------------------------ Init ------------------------------------ */
+/* ==== Init ==== */
 async function init() {
     renderStaticLabels();
     ["calcMembers", "calcAmount", "calcMonths"].forEach(id => {
