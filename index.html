@@ -1027,7 +1027,7 @@ function renderDashboard() {
     document.getElementById("statCards").innerHTML = `
         <div class="dash-card"><div class="label">Total in the fund</div><div class="value">${fmt(total)}</div><div class="sub">${CONFIG.currency} collected to date</div></div>
         <div class="dash-card"><div class="label">Active members</div><div class="value">${active.length}</div><div class="sub">of ${members.length} on the roster</div></div>
-        <div class="dash-card"><div class="label">Collected for ${monthName(AS_OF)}</div><div class="value">${fmt(thisMonth)}</div><div class="sub">${fmt(expectedThisMonth)} expected / month</div></div>
+        <div class="dash-card"><div class="label">${AS_OF < CONFIG.groupStart ? "First drive month" : "Collected for " + monthName(AS_OF)}</div><div class="value">${AS_OF < CONFIG.groupStart ? shortMonth(CONFIG.groupStart) + " " + CONFIG.groupStart.slice(0, 4) : fmt(thisMonth)}</div><div class="sub">${AS_OF < CONFIG.groupStart ? fmt(CONFIG.monthly) + " per member" : fmt(expectedThisMonth) + " expected / month"}</div></div>
         <div class="dash-card"><div class="label">December 2027 goal</div><div class="value">${fmt(goal)}</div><div class="sub">${pct}% of amounts due so far</div></div>`;
 
     const progressEl = document.getElementById("progressList");
