@@ -609,7 +609,7 @@
             </div>
         </div>
         <div class="timeline-note">
-            <strong>White, black and dark blue.</strong> The SMART FC colours, worn by SMS Alumni Class of 2019/22 — carried into a league that keeps showing up.
+            <strong>One class, one team.</strong> SMART FC carries the name of SMS Alumni Class of 2019/22 into a league that keeps showing up.
         </div>
     </div>
 </section>
@@ -748,7 +748,7 @@
         </div>
         <div class="footer-note">
             <strong>SMART FC • St. Mary's Seminary Virika — SMS Alumni Class of 2019/22</strong><br>
-            Built for the December 2027 SMASOBA League • White • Black • Dark Blue
+            Built for the December 2027 SMASOBA League
         </div>
     </div>
 </footer>
@@ -1116,7 +1116,7 @@ function openMemberModal(name) {
 function pledgeText() {
     const name = document.getElementById("pledgeName").value.trim() || "[Your Name]";
     const phone = document.getElementById("pledgePhone").value.trim();
-    return `Count me in for ${CONFIG.teamName}!\n\nI commit ${fmt(CONFIG.monthly)} ${CONFIG.currency} per month from ${monthName(CONFIG.groupStart)} to ${monthName(CONFIG.editionMonth)} to back ${CONFIG.teamName} at the December 2027 SMASOBA League — ${CONFIG.className}, ${CONFIG.school}.\n\nWhite • Black • Dark Blue\n— ${name}${phone ? "\nPhone: " + phone : ""}`;
+    return `Count me in for ${CONFIG.teamName}!\n\nI commit ${fmt(CONFIG.monthly)} ${CONFIG.currency} per month from ${monthName(CONFIG.groupStart)} to ${monthName(CONFIG.editionMonth)} to back ${CONFIG.teamName} at the December 2027 SMASOBA League — ${CONFIG.className}, ${CONFIG.school}.\n\n— ${name}${phone ? "\nPhone: " + phone : ""}`;
 }
 function updatePledgePreview() {
     document.getElementById("pledgePreview").textContent = pledgeText();

@@ -7,8 +7,6 @@ pledge message, and a transparent contributions tracker.
 
 **Live site:** https://albert-mugarura.github.io/smasoba-2019-22/
 
-Colours: white, black, dark blue.
-
 ---
 
 ## What's on the page
